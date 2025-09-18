@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti, Lesly ✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+    /* Estilos generales y fondo */
+    body {
+      background-color: #fce4ec;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Contenedor del celular (marco exterior) */
+    .phone-container {
+      position: relative;
+      width: 300px;
+      height: 600px;
+      background-color: #333;
+      border-radius: 40px;
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      box-sizing: border-box;
+      z-index: 20;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 0, 0, 0.3); }
+      50% { transform: scale(1.02); box-shadow: 0 0 40px rgba(216, 27, 96, 0.5); }
+      100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 0, 0, 0.3); }
+    }
+
+    /* Pantalla del celular */
+    .phone-screen {
+      width: 95%;
+      height: 95%;
+      background-color: #fdf6f8;
+      background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%);
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Contenedor del Slider */
+    #slider-container {
+        display: flex;
+        width: 1200%; /* 100% * 12 slides */
+        height: 100%;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+        width: calc(100% / 12);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 25px 20px;
+        box-sizing: border-box;
+        text-align: center;
+        color: #333;
+    }
+
+    /* --- NUEVO DISEÑO DE IMAGEN Y TEXTO --- */
+    .slide-image-wrapper {
+        margin-bottom: 25px;
+        opacity: 0; /* Oculto para animación */
+    }
+
+    .slide-image-wrapper img {
+        max-width: 100%;
+        max-height: 250px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        border: 3px solid white;
+    }
+    
+    .text-content {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 15px;
+        width: 100%;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        opacity: 0; /* Oculto para animación */
+    }
+
+    .title-text, .final-message-text {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2.2rem;
+        color: #d81b60;
+        line-height: 1.2;
+    }
+
+    .subtitle-text {
+        font-size: 1.1rem;
+        margin-top: 10px;
+    }
+
+    .emotion-text {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .description-text {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        color: #555;
+    }
+
+    /* --- NUEVAS ANIMACIONES DE ENTRADA --- */
+    @keyframes contentFadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes imageScaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    
+    /* Disparar animación solo en el slide activo */
+    .slide.active .slide-image-wrapper {
+        animation: imageScaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    .slide.active .text-content {
+        animation: contentFadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards; /* 0.2s de retraso */
+    }
+
+
+    /* Botones de Navegación */
+    .nav-button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.3);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+    .nav-button:hover {
+        background-color: rgba(0, 0, 0, 0.6);
+        transform: translateY(-50%) scale(1.1);
+    }
+    #prev-button { left: 10px; display: none; }
+    #next-button { right: 10px; }
+
+
+    /* Detalles del celular y adornos */
+    .phone-container::before { content: ''; position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 80px; height: 8px; background-color: #222; border-radius: 10px; }
+    .phone-container::after { content: ''; position: absolute; top: 25px; left: 50px; width: 10px; height: 10px; background-color: #222; border-radius: 50%; }
+
+    /* Nombres flotantes (sin cambios) */
+    .decoration { font-size: 3rem; position: absolute; animation: float 10s infinite ease-in-out; opacity: 0.8; cursor: default; z-index: 1; user-select: none; }
+    .decoration.heart { top: 15%; left: 10%; animation-duration: 12s; animation-delay: -1s; }
+    .decoration.star { top: 30%; right: 5%; animation-duration: 10s; animation-delay: -3s; }
+    .decoration.flower { bottom: 20%; left: 25%; animation-duration: 15s; animation-delay: -2s; }
+    .decoration.gift { bottom: 10%; right: 20%; animation-duration: 11s; animation-delay: -4s; }
+    .decoration.note { top: 5%; right: 30%; animation-duration: 13s; animation-delay: -0.5s; }
+    .decoration.sparkle { bottom: 5%; left: 5%; animation-duration: 10s; animation-delay: -5s; }
+    .decoration.balloons { top: 25%; left: 40%; animation-duration: 14s; animation-delay: -6s; }
+    .decoration.ring { bottom: 40%; right: 15%; animation-duration: 9s; animation-delay: -7s; }
+    .name-float { font-family: 'Dancing Script', cursive; color: #d81b60; position: absolute; opacity: 0.5; z-index: 1; user-select: none; animation: floatName 18s infinite ease-in-out; white-space: nowrap; }
+    .name-float.alvaro.large { top: 50%; left: 5%; font-size: 4rem; animation-delay: -2s; transform: translateY(-50%) rotate(-10deg); }
+    .name-float.lesly.large { bottom: 50%; right: 5%; font-size: 4rem; animation-delay: -8s; transform: translateY(50%) rotate(10deg); }
+    .name-float.alvaro.medium1 { top: 10%; left: 20%; font-size: 2.5rem; animation-duration: 20s; animation-delay: -4s; transform: rotate(15deg); }
+    .name-float.lesly.medium1 { bottom: 30%; left: 15%; font-size: 2.8rem; animation-duration: 22s; animation-delay: -10s; transform: rotate(-5deg); }
+    .name-float.alvaro.small1 { top: 70%; right: 10%; font-size: 1.5rem; animation-duration: 16s; animation-delay: -6s; transform: rotate(20deg); }
+    .name-float.lesly.small1 { top: 5%; left: 70%; font-size: 1.8rem; animation-duration: 19s; animation-delay: -12s; transform: rotate(-18deg); }
+    @keyframes float { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-20px, -15px) rotate(5deg); } 50% { transform: translate(0, -30px) rotate(-5deg); } 75% { transform: translate(20px, -15px) rotate(5deg); } 100% { transform: translate(0, 0) rotate(0deg); } }
+    @keyframes floatName { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(50px, -30px) rotate(5deg); } 50% { transform: translate(0, -60px) rotate(-5deg); } 75% { transform: translate(-50px, -30px) rotate(5deg); } 100% { transform: translate(0, 0) rotate(0deg); } }
+  </style>
+</head>
+<body>
+  <div class="phone-container">
+    <div class="phone-screen">
+      <div id="slider-container">
+        <div class="slide">
+          <div class="text-content">
+              <p class="title-text">Para mi persona favorita...</p>
+              <p class="subtitle-text">La Historia del Gatito</p>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-image-wrapper"><img src="1.jpg" alt="Gatito muy feliz"></div>
+          <div class="text-content">
+            <p class="emotion-text">Muy Feliz 😄</p>
+            <p class="description-text">El gatito está muy feliz porque te acaba de enviar un mensaje. 😸</p>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-image-wrapper"><img src="2.jpg" alt="Gatito contento"></div>
+          <div class="text-content">
+            <p class="emotion-text">Contento 😊</p>
+            <p class="description-text">El gatito se siente contento esperando una pronta respuesta.</p>
+          </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="3.jpg" alt="Gatito satisfecho"></div>
+            <div class="text-content">
+              <p class="emotion-text">Satisfecho 😌</p>
+              <p class="description-text">¡El mensaje fue visto! El gatito sonríe porque sabe que pronto le escribirás.</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="4.jpg" alt="Gatito pensativo"></div>
+            <div class="text-content">
+              <p class="emotion-text">Pensativo 🤔</p>
+              <p class="description-text">El gatito empieza a preguntarse... ¿Por qué no me contesta? 😟</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="5.jpg" alt="Gatito desanimado"></div>
+            <div class="text-content">
+              <p class="emotion-text">Desanimado 😥</p>
+              <p class="description-text">Han pasado las horas... el gatito se siente desanimado al no ver una respuesta.</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="6.jpg" alt="Gatito melancólico"></div>
+            <div class="text-content">
+              <p class="emotion-text">Melancólico 😟</p>
+              <p class="description-text">La melancolía se apodera de él, la espera es dura. 😔</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="7.jpg" alt="Gatito triste"></div>
+            <div class="text-content">
+              <p class="emotion-text">Triste 😞</p>
+              <p class="description-text">El gatito se ha puesto muy triste, ¿hizo algo mal?</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="8.jpg" alt="Gatito muy triste"></div>
+            <div class="text-content">
+              <p class="emotion-text">Muy Triste 😭</p>
+              <p class="description-text">El gatito se siente tan triste que las lágrimas están a punto de salir.</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="9.jpg" alt="Gatito con el corazón roto"></div>
+            <div class="text-content">
+              <p class="emotion-text">Con el Corazón Roto 💔</p>
+              <p class="description-text">El gatito tiene el corazón roto... parece que ya no le quieres.</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image-wrapper"><img src="10.jpg" alt="Gatito llorando"></div>
+            <div class="text-content">
+              <p class="emotion-text">Llorando 😭</p>
+              <p class="description-text">El gatito está llorando... ya no hay más esperanzas.</p>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="text-content">
+              <p class="final-message-text">Por cierto... me debes un chicle por cada segundo que tardaste en responder. 😉</p>
+            </div>
+        </div>
+      </div>
+      <button id="prev-button" class="nav-button">&#x2039;</button>
+      <button id="next-button" class="nav-button">&#x203A;</button>
+    </div>
+  </div>
+
+  <div class="decoration heart">❤️</div>
+  <div class="decoration star">✨</div>
+  <div class="decoration flower">🌸</div>
+  <div class="decoration gift">🎁</div>
+  <div class="decoration note">🎵</div>
+  <span class="name-float alvaro large">Alvaro</span>
+  <span class="name-float lesly large">Lesly</span>
+  <span class="name-float alvaro medium1">Alvaro</span>
+  <span class="name-float lesly medium1">Lesly</span>
+  <span class="name-float alvaro small1">Alvaro</span>
+  <span class="name-float lesly small1">Lesly</span>
+
+  <script>
+    const sliderContainer = document.getElementById('slider-container');
+    const prevButton = document.getElementById('prev-button');
+    const nextButton = document.getElementById('next-button');
+    const allSlides = document.querySelectorAll('.slide');
+    const totalSlides = allSlides.length;
+    let currentSlide = 0;
+    
+    function updateSlider() {
+      // Mover el slider
+      const slideWidth = 100 / totalSlides;
+      sliderContainer.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+      
+      // Controlar visibilidad de botones
+      prevButton.style.display = currentSlide === 0 ? 'none' : 'flex';
+      nextButton.style.display = currentSlide === totalSlides - 1 ? 'none' : 'flex';
+
+      // *** LÓGICA CLAVE PARA ANIMACIONES ***
+      // Quitar la clase 'active' de todos los slides
+      allSlides.forEach(slide => slide.classList.remove('active'));
+      // Añadir la clase 'active' solo al slide actual para disparar su animación
+      allSlides[currentSlide].classList.add('active');
+    }
+
+    nextButton.addEventListener('click', () => {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlider();
+      }
+    });
+
+    prevButton.addEventListener('click', () => {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlider();
+      }
+    });
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    sliderContainer.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].screenX;
+    });
+
+    sliderContainer.addEventListener('touchend', (event) => {
+        touchEndX = event.changedTouches[0].screenX;
+        handleSwipe();
+    });
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        if (touchEndX < touchStartX - swipeThreshold) {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlider();
+            }
+        } else if (touchEndX > touchStartX + swipeThreshold) {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlider();
+            }
+        }
+    }
+    
+    // Estado inicial al cargar la página
+    updateSlider();
+  </script>
+</body>
+</html>
